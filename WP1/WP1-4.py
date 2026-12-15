@@ -1,14 +1,22 @@
-# class Customer:
-#     def __init__(self, Food: str, Price: float, ID: int):
-#         self.Food = Food
-#         self.__Price = Price
-#         self.Id = ID
+class RekeningBank:
+    def __init__(self, pemilik : str, saldo_awal: float):
+        self.pemilik  = pemilik
+        self.__saldo = 0.0
+        self.saldo = saldo_awal
 
-#     def liatHarga(self):
-#         return self.__Price
+    @property
+    def saldo(self) -> float:
+        return self.__saldo
 
-#     def jumlahFNB(self, value):
-#         self.__Price * value
+    @saldo.setter
+    def saldo(self, nilai_baru: float) -> None:
+        if nilai_baru < 0:
+            raise ValueError("Saldo tidak boleh bernilai negatif")
+        self.__saldo = nilai_baru
 
-
-print("Abhi Konto")
+akun = RekeningBank("Rina", 100000)
+print(akun._RekeningBank__saldo)
+print(akun.saldo)
+akun.saldo = 250000
+# akun.saldo = -5000
+# print(akun.__saldo)
